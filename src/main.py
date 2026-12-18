@@ -13,17 +13,21 @@ import tkinter as tk # import tkinter
 from tkinter import ttk # import ttk for the notebook widget
 from tkinter.messagebox import askokcancel, showinfo, WARNING, QUESTION # import message box and related items
 from tkinter import PhotoImage # import PhotoImage for images
+from pathlib import Path # import Path for Python to work with file and folder locations
+
+BASE_DIR = Path(__file__).resolve().parent.parent # allows program to locate files in assets folder
+ASSETS_DIR = BASE_DIR / "assets"
 
 root = tk.Tk() # create the root, or main, window
 root.title('Kevin\'s Creamy Confections') # create title of main window
 root.geometry('1000x600') # set the window size
 root.resizable(False, False) # window cannot be resized
 
-filename=tk.PhotoImage(file=r"icecream3.gif") # set background image for root window
+filename=tk.PhotoImage(file=ASSETS_DIR / "icecream3.gif") # set background image for root window
 background_label = tk.Label(image=filename)
 background_label.place(x=0, y=0, relwidth=1, relheight=1)
 
-topimage=tk.PhotoImage(file=r"kevinword3.png") # set headline as a picture of word art
+topimage=tk.PhotoImage(file=ASSETS_DIR / "kevinword3.png") # set headline as a picture of word art
 topLabel = tk.Label(root, image=topimage, background = "light pink")
 topLabel.pack(pady=20)
 
